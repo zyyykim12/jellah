@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 10th Monthsary | Memory Flip Cards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Emoji falling animation */
+        .emoji-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear forwards;
+            opacity: 0.7;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* Envelope Styling */
+        #envelope-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(30, 30, 30, 0.95), rgba(20, 20, 20, 0.98)), 
+                        url('https://www.tripsavvy.com/thmb/48Rd83vdWHc3HddPANJxzSvgW_k=/3865x2576/filters:no_upscale():max_bytes(150000):strip_icc()/european-painting-gallery--museum-of-fine-arts--boston--ma-141818702-5a77b8048e1b6e0037f6ebf8.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: opacity 1.5s ease;
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: #d4c198;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 
+                        0 0 50px rgba(212, 193, 152, 0.3);
+            transform-style: preserve-3d;
+            transition: transform 1.2s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .envelope:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/old-paper.png');
+            opacity: 0.4;
+            mix-blend-mode: multiply;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 40px solid #b39f74;
+            transform-origin: top;
+            transition: transform 1s ease;
+        }
+
+        .envelope:hover .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-content {
+            padding: 30px;
+            text-align: center;
+            color: #3a3a3a;
+            position: relative;
+            z-index: 2;
+        }
+
+        .envelope-content h2 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 15px;
+            color: #5c4a2f;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .envelope-content p {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .open-btn {
+            background: #8a6d3b;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .open-btn:hover {
+            background: #a89262;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .stamp {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 60px;
+            height: 60px;
+            background: #c0392b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            text-align: center;
+            border: 2px dashed white;
+            transform: rotate(15deg);
+        }
+
+        /* Main Page Styling */
+        #main-content {
+            display: none;
+        }
+
+        body {
+            background-image: url("images/bg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #f8f4e9;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        /* Museum-themed floating elements */
+        .floating-frame {
+            position: fixed;
+            width: 120px;
+            height: 160px;
+            background: rgba(212, 193, 152, 0.1);
+            border: 2px solid rgba(212, 193, 152, 0.3);
+            box-shadow: 0 0 15px rgba(212, 193, 152, 0.2);
+            z-index: -1;
+            animation: float 25s infinite linear;
+        }
+
+        .frame-1 {
+            top: 15%;
+            left: 5%;
+            animation-delay: 0s;
+            animation-duration: 30s;
+        }
+
+        .frame-2 {
+            top: 25%;
+            right: 7%;
+            animation-delay: -10s;
+            animation-duration: 35s;
+        }
+
+        .frame-3 {
+            bottom: 20%;
+            left: 10%;
+            animation-delay: -5s;
+            animation-duration: 40s;
+        }
+
+        .frame-4 {
+            bottom: 30%;
+            right: 8%;
+            animation-delay: -15s;
+            animation-duration: 32s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(20px) rotate(-2deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* Light effect */
+        .museum-light {
+            position: fixed;
+            width: 300px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 193, 152, 0.2) 0%, transparent 70%);
+            z-index: -1;
+            animation: lightMove 15s infinite alternate;
+        }
+
+        .light-1 {
+            top: 10%;
+            left: 20%;
+        }
+
+        .light-2 {
+            bottom: 15%;
+            right: 25%;
+            animation-delay: -5s;
+        }
+
+        @keyframes lightMove {
+            0% {
+                transform: translateX(0) translateY(0);
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateX(50px) translateY(30px);
+                opacity: 0.6;
+            }
+        }
+
+        .museum-header {
+            background: linear-gradient(to right, rgba(138, 109, 59, 0.9), rgba(212, 193, 152, 0.9));
+            padding: 2.5rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid #d4c198;
+        }
+
+        .museum-header h1 {
+            font-size: 3.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            font-family: 'Cinzel', serif;
+        }
+
+        .museum-header p {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        .exhibition-date {
+            background-color: rgba(58, 58, 58, 0.9);
+            display: inline-block;
+            padding: 0.7rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            border: 1px solid #d4c198;
+            font-size: 1.1rem;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(212, 193, 152, 0.3);
+        }
+
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .gallery-title h2 {
+            font-size: 2.5rem;
+            color: #d4c198;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-family: 'Cinzel', serif;
+        }
+
+        .gallery-title:after {
+            content: "";
+            display: block;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #d4c198, transparent);
+            margin: 15px auto;
+        }
+
+        .art-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            padding: 1rem;
+        }
+
+        /* Flip Card Styling */
+        .flip-card {
+            perspective: 1000px;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .flip-card-front {
+            background: url("images/—Pngtree—forest\ plants\ watercolor\ vintage\ envelope_6653310.png") center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            color: #5c4a2f;
+            border: 1px solid rgba(212, 193, 152, 0.5);
+        }
+
+        .flip-card-front:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(212, 193, 152, 0.1);
+        }
+
+        .flip-card-front h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            z-index: 2;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .flip-card-front p {
+            font-style: italic;
+            z-index: 2;
+        }
+
+        .flip-card-back {
+            background: #2a2a2a;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flip-card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 2px solid #d4c198;
+        }
+
+        .flip-card-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .flip-card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.7rem;
+            color: #d4c198;
+            font-family: 'Cinzel', serif;
+        }
+
+        .flip-card-date {
+            font-size: 0.95rem;
+            color: #a89262;
+            font-style: italic;
+            margin-bottom: 0.8rem;
+        }
+
+        .flip-card-description {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #e0e0e0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            max-width: 85%;
+            max-height: 85%;
+            margin: auto;
+            display: block;
+            border: 3px solid #d4c198;
+            box-shadow: 0 0 40px rgba(212, 193, 152, 0.3);
+            border-radius: 5px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+            transition: color 0.3s;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+        }
+
+        .modal-close:hover {
+            color: #d4c198;
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            border-top: 1px solid #d4c198;
+        }
+
+        .museum-footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #d4c198;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 4rem;
+            border-top: 2px solid rgba(212, 193, 152, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .heart {
+            color: #e74c3c;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .message-box {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(212, 193, 152, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .message-box p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #e0e0e0;
+        }
+
+        .signature {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: #d4c198;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .art-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .museum-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .museum-header p {
+                font-size: 1.1rem;
+            }
+            
+            .gallery-container {
+                padding: 1.5rem;
+                margin: 2rem 1rem;
+            }
+            
+            .floating-frame {
+                display: none;
+            }
+            
+            .flip-card {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Emoji falling background -->
+    <div class="emoji-container" id="emoji-container"></div>
+
+    <!-- Envelope Intro Screen -->
+    <div id="envelope-container">
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="stamp">10th<br>MONTHSARY<br>BABE</div>
+            <div class="envelope-content">
+                <h2>For My Dearest</h2>
+                <p>A special collection of our memories awaits inside</p>
+                <button class="open-btn" onclick="openEnvelope()">Open</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (initially hidden) -->
+    <div id="main-content">
+        <div class="floating-frame frame-1"></div>
+        <div class="floating-frame frame-2"></div>
+        <div class="floating-frame frame-3"></div>
+        <div class="floating-frame frame-4"></div>
+        
+        <div class="museum-light light-1"></div>
+        <div class="museum-light light-2"></div>
+        
+        <header class="museum-header">
+            <h1>Our 10th Monthsary</h1>
+            <p>A Special Exhibition of Our Journey Together</p>
+            <div class="exhibition-date">10 Months of Love</div>
+        </header>
+
+        <div class="message-box">
+            <p>Babe,</p>
+            <p>“Happy 10th monthsary, babe! Mahal na mahal kita. 💕 Sobrang thankful ako na nakilala ka at naging tayo—swerte ko talaga na ikaw ang jowa ko. Stay strong tayo palagi, ha? Malapit na tayo mag-1 year, haysss! 🥰 Hanggang ngayon, hindi pa rin ako makapaniwala na tayo na. Thank you sa lahat ng pag-unawa, at sorry kung may nasasabi ako minsan na nakakasakit. Babawi ako, babe—magkakasama rin tayo soon. Iloveyouuu ❤️”</p>
+            <p>This gallery represents our journey together - a collection of memories that I will forever hold close to my heart.</p>
+            <p>With all my love,</p>
+            <p class="signature">Forever Yours</p>
+        </div>
+
+        <section class="gallery-container">
+            <div class="gallery-title">
+                <h2>Memories Gallery</h2>
+                <p>Tap on each envelope to reveal our special moments</p>
+            </div>
+
+            <div class="art-gallery">
+                <!-- Memory 1 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Long Ride</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/1.jpg" alt="Our First Meet" class="flip-card-img" onclick="openModal('modal1')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">Our First Long Ride</h3>
+                                <div class="flip-card-date">Months Ago</div>
+                                <p class="flip-card-description">The day our story began, filled with laughter and excitement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 2 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Beach Sunset</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/2.jpg" alt="Beach Sunset" class="flip-card-img" onclick="openModal('modal2')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">Beach Sunset</h3>
+                                <div class="flip-card-date">Months Ago</div>
+                                <p class="flip-card-description">Watching the sunset together, feeling the sand between our toes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 3 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>LDR Moments</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/3.jpg" alt="Mountain Adventure" class="flip-card-img" onclick="openModal('modal3')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">LDR Moments</h3>
+                                <div class="flip-card-date">Months Ago</div>
+                                <p class="flip-card-description">No distance can lessen what I feel for you. Even miles apart, my heart is always with you💕.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 4 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Night Out</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/4.jpg" alt="Birthday Celebration" class="flip-card-img" onclick="openModal('modal4')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">Night Out</h3>
+                                <div class="flip-card-date"> Months Ago</div>
+                                <p class="flip-card-description">“Even on a fun night out, you’re the one on my mind. ✨”</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 5 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Home Date</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/5.jpg" alt="Cozy Moments" class="flip-card-img" onclick="openModal('modal5')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">Home Date</h3>
+                                <div class="flip-card-date"> Months Ago</div>
+                                <p class="flip-card-description">“Best date nights are the ones spent cozy at home with you. 🏡❤️”</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 6 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Intramuros Date</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/6.jpg" alt="Recent Adventure" class="flip-card-img" onclick="openModal('modal6')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">Recent Adventure</h3>
+                                <div class="flip-card-date">Last Month</div>
+                                <p class="flip-card-description">“Every corner of Intramuros looks more beautiful when I’m with you. 🥰”</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 7 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Arts Museum</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/7.jpg" alt="Special Celebration" class="flip-card-img" onclick="openModal('modal7')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">Arts Museum</h3>
+                                <div class="flip-card-date">Months Ago</div>
+                                <p class="flip-card-description">“Lost in the art, but found in your eyes. ✨”</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 8 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>“Didn’t know then, blessed now. ✨”</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/8.jpg" alt="Winter Walk" class="flip-card-img" onclick="openModal('modal8')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">“Didn’t know then, blessed now. ✨”</h3>
+                                <div class="flip-card-date">Months Ago</div>
+                                <p class="flip-card-description">“Back then we were strangers, now we’re soulmates. 🥰”</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 9 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Binondo Bridge Date</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/9.jpg" alt="Stargazing" class="flip-card-img" onclick="openModal('modal9')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">Binondo Bridge date</h3>
+                                <div class="flip-card-date">Months Ago</div>
+                                <p class="flip-card-description">“This bridge may connect places, but you connect my heart. 🥰”</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 10 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Recent Memory</h3>
+                            <p>Tap to reveal this memory</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <img src="images/10.jpg" alt="Recent Memory" class="flip-card-img" onclick="openModal('modal10')">
+                            <div class="flip-card-info">
+                                <h3 class="flip-card-title">Recent Memory</h3>
+                                <div class="flip-card-date">Last Month</div>
+                                <p class="flip-card-description">“Not long ago, but unforgettable. 🥰”</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modals for each of the 10 photos -->
+        <div id="modal1" class="modal" onclick="closeModal('modal1')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/1.jpg">
+            <div class="caption">“First ride, countless memories ahead. ❤️”</div>
+        </div>
+
+        <div id="modal2" class="modal" onclick="closeModal('modal2')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/2.jpg">
+            <div class="caption">Beach Sunset - Golden moments by the ocean</div>
+        </div>
+
+        <div id="modal3" class="modal" onclick="closeModal('modal3')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/3.jpg">
+            <div class="caption">“Even though we’re miles apart, you’re always my favorite notification. 💌”</div>
+        </div>
+
+        <div id="modal4" class="modal" onclick="closeModal('modal4')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/4.jpg">
+            <div class="caption">“Night out feels incomplete without you by my side. 🌌”</div>
+        </div>
+
+        <div id="modal5" class="modal" onclick="closeModal('modal5')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/5.jpg">
+            <div class="caption">“Our little home dates are sweeter than any night out. 🌸”</div>
+        </div>
+
+        <div id="modal6" class="modal" onclick="closeModal('modal6')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/6.jpg">
+            <div class="caption">“Our love makes these historic walls feel timeless. 💕”</div>
+        </div>
+
+        <div id="modal7" class="modal" onclick="closeModal('modal7')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/7.jpg">
+            <div class="caption">“Every frame tells a story, just like us. 🥰”</div>
+        </div>
+
+        <div id="modal8" class="modal" onclick="closeModal('modal8')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/8.jpg">
+            <div class="caption">“Destined together. 🥰”</div>
+        </div>
+
+        <div id="modal9" class="modal" onclick="closeModal('modal9')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/9.jpg">
+            <div class="caption">“The view is stunning, but you’re my favorite sight. 💕”</div>
+        </div>
+
+        <div id="modal10" class="modal" onclick="closeModal('modal10')">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" src="images/10.jpg">
+            <div class="caption">Recent Memory - Celebrating 10 beautiful months together</div>
+        </div>
+
+        <footer class="museum-footer">
+            <p>Curated with <span class="heart">❤</span> for our 10th Monthsary</p>
+            <p>Every day with you is a masterpiece</p>
+            <p>Happy New Year☺️</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create falling emojis
+        function createEmojis() {
+            const emojis = ['🕰️', '🏺', '⏳', '💓'];
+            const container = document.getElementById('emoji-container');
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'emoji';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    // Random position
+                    emoji.style.left = Math.random() * 100 + 'vw';
+                    
+                    // Random animation duration
+                    const duration = Math.random() * 10 + 10;
+                    emoji.style.animationDuration = duration + 's';
+                    
+                    // Random size
+                    const size = Math.random() * 10 + 20;
+                    emoji.style.fontSize = size + 'px';
+                    
+                    container.appendChild(emoji);
+                    
+                    // Remove emoji after animation completes
+                    setTimeout(() => {
+                        emoji.remove();
+                    }, duration * 1000);
+                    
+                }, i * 1000);
+            }
+        }
+        
+        // Keep creating emojis
+        setInterval(createEmojis, 20000);
+        createEmojis(); // Initial call
+
+        // Function to open the envelope and reveal the main content
+        function openEnvelope() {
+            const envelopeContainer = document.getElementById('envelope-container');
+            const mainContent = document.getElementById('main-content');
+            
+            // Add animation class to envelope
+            document.querySelector('.envelope').style.transform = 'rotateY(180deg) scale(1.5)';
+            document.querySelector('.envelope-flap').style.transform = 'rotateX(180deg)';
+            
+            // Fade out the envelope container
+            envelopeContainer.style.opacity = '0';
+            
+            // After fade out, hide envelope and show main content
+            setTimeout(() => {
+                envelopeContainer.style.display = 'none';
+                mainContent.style.display = 'block';
+                
+                // Add fade-in effect to main content
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                }, 50);
+            }, 1500);
+        }
+
+        // Function to flip card on click/tap
+        function flipCard(card) {
+            // Close any other open cards first
+            const allCards = document.querySelectorAll('.flip-card');
+            allCards.forEach(otherCard => {
+                if (otherCard !== card && otherCard.classList.contains('flipped')) {
+                    otherCard.classList.remove('flipped');
+                }
+            });
+            
+            // Toggle the clicked card
+            card.classList.toggle('flipped');
+        }
+
+        // Function to open modal
+        function openModal(modalId) {
+            // Stop event propagation to prevent card flip when clicking image
+            event.stopPropagation();
+            
+            document.getElementById(modalId).style.display = "block";
+            document.body.style.overflow = "hidden"; // Prevent scrolling
+        }
+
+        // Function to close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+            document.body.style.overflow = "auto"; // Enable scrolling
+        }
+
+        // Close modal when clicking outside of image
+        window.onclick = function(event) {
+            let modals = document.getElementsByClassName('modal');
+            for (let i = 0; i < modals.length; i++) {
+                if (event.target == modals[i]) {
+                    modals[i].style.display = "none";
+                    document.body.style.overflow = "auto";
+                }
+            }
+        }
+
+        // Add some interactive effects to the flip cards
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add a subtle fade-in effect to elements
+            const elements = document.querySelectorAll('.flip-card, .message-box');
+            elements.forEach((element, index) => {
+                element.style.opacity = "0";
+                element.style.transition = "opacity 0.8s ease";
+                setTimeout(() => {
+                    element.style.opacity = "1";
+                }, 100 + (index * 200));
+            });
+        });
+    </script>
+</body>
+</html>
